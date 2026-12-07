@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-mint: var(--mint);
+  --color-glass: var(--glass);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-saffron: #f2a900;
+  --color-harissa: #e2452b;
+  --color-herb: #2f8f5b;
+  --color-fridge: #2b1838;
+  --color-shelf: #3f2852;
+  --font-display: var(--font-unbounded);
+  --font-sans: var(--font-instrument);
+}
+
+:root {
+  --mint: #e3f1e6;
+  --glass: #ffffff;
+  --ink: #2b1838;
+  --mute: #6b5a75;
+  --line: #d3e4d7;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mint: #1a0f22;
+    --glass: #241630;
+    --ink: #f3ecf6;
+    --mute: #b7a6c2;
+    --line: #3a2848;
+    color-scheme: dark;
+  }
+}
+
+body {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-saffron);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* the shelf under each row of jars */
+.shelf-cell {
+  position: relative;
+  padding-bottom: 18px;
+}
+.shelf-cell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: linear-gradient(#5a3d70, #3f2852);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
