@@ -25,7 +25,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             onClick={onClose}
           />
           <motion.div
-            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-glass p-6 pb-[calc(24px+env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-0 sm:top-0 sm:bottom-0 sm:max-h-none sm:w-[440px] sm:rounded-none sm:rounded-l-3xl sm:p-8"
+            className="absolute inset-x-0 bottom-0 max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-glass text-ink p-6 pb-[calc(24px+env(safe-area-inset-bottom))] sm:inset-x-auto sm:right-0 sm:top-0 sm:bottom-0 sm:max-h-none sm:w-[440px] sm:rounded-none sm:rounded-l-3xl sm:p-8"
             initial={{ y: 40, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 40, opacity: 0 }}

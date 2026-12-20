@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import type { ReactNode } from "react";
-import { useFood } from "@/lib/store";
+import { useFoodMaybe } from "@/lib/store";
 
 const NAV = [
   { href: "/", label: "Today", icon: "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" },
@@ -15,8 +15,9 @@ const NAV = [
 
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
-  const { toast, scored } = useFood();
-  const urgent = scored.filter((i) => i.risk.level === "today" || i.risk.level === "expired").length;
+  const food = useFoodMaybe();
+  const toast = food?.toast ?? null;
+  const urgent = food ? food.scored.filter((i) => i.risk.level === "today" || i.risk.level === "expired").length : 0;
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[220px_minmax(0,1fr)]">

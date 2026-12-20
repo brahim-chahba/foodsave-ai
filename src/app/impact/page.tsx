@@ -1,9 +1,18 @@
 "use client";
 
 import { CO2_PER_KG } from "@/lib/food";
-import { useFood } from "@/lib/store";
+import { Ready, useFood } from "@/lib/store";
+import { PageSkeleton } from "@/components/PageSkeleton";
 
-export default function Impact() {
+export default function Page() {
+  return (
+    <Ready fallback={<PageSkeleton />}>
+      <Impact />
+    </Ready>
+  );
+}
+
+function Impact() {
   const { state } = useFood();
   const weeks = [...state.weeks, { label: "This week", savedKg: state.current.savedKg, wastedKg: state.current.wastedKg }];
   const saved = weeks.reduce((a, w) => a + w.savedKg, 0);

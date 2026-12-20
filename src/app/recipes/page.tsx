@@ -1,10 +1,19 @@
 "use client";
 
 import { rankRecipes } from "@/lib/food";
-import { useFood } from "@/lib/store";
+import { Ready, useFood } from "@/lib/store";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { LEVEL_COLOR } from "@/components/Jar";
 
-export default function Recipes() {
+export default function Page() {
+  return (
+    <Ready fallback={<PageSkeleton />}>
+      <Recipes />
+    </Ready>
+  );
+}
+
+function Recipes() {
   const { state, now, scored, cook } = useFood();
   const recipes = rankRecipes(state.items, now, 9);
   // most at-risk item for each ingredient tag

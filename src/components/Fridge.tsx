@@ -75,7 +75,12 @@ function JarButton({ item, onOpen }: { item: ScoredItem; onOpen: () => void }) {
     <button onClick={onOpen} className="group flex w-full flex-col items-center px-2 pt-1 text-center" aria-label={`${item.name}, ${LEVEL_LABEL[item.risk.level]}, risk ${item.risk.score}`}>
       <div className="relative transition-transform group-hover:-translate-y-1">
         <Jar score={item.risk.score} level={item.risk.level} />
-        {urgent && <span className="absolute -right-1 top-5 h-3 w-3 animate-ping rounded-full bg-harissa" aria-hidden="true" />}
+        {urgent && (
+          <span className="absolute -right-1 top-5 grid h-3.5 w-3.5 place-items-center" aria-hidden="true">
+            <span className="absolute inset-0 animate-ping rounded-full bg-harissa/60" />
+            <span className="h-3.5 w-3.5 rounded-full border-2 border-fridge bg-harissa" />
+          </span>
+        )}
       </div>
       <span className="mt-1 line-clamp-1 font-semibold">{item.name}</span>
       <span className="text-sm" style={{ color: urgent ? "#ff9b87" : item.risk.level === "soon" ? "#ffd166" : "#9fe0b8" }}>

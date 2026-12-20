@@ -29,8 +29,12 @@ interface Store {
 
 const Ctx = createContext<Store | null>(null);
 
-/** Loads state on the client only, so nothing time-based runs during prerender. */
-export function FoodProvider({ children, fallback }: { children: ReactNode; fallback: ReactNode }) {
+/**
+ * Loads state on the client only, so nothing time-based runs during prerender.
+ * Always renders {children} (required by Next 16 instant-navigation validation);
+ * pages wrap their content in <Ready> to show a skeleton until data is loaded.
+ */
+export function FoodProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<FoodState | null>(null);
 
   useEffect(() => {
@@ -52,7 +56,7 @@ export function FoodProvider({ children, fallback }: { children: ReactNode; fall
     } catch {}
   }, [state]);
 
-  if (!state) return <>{fallback}</>;
+  if (!state) return <Ctx.Provider value={null}>{children}</Ctx.Provider>;
   return (
     <Loaded state={state} setState={setState as Dispatch<SetStateAction<FoodState>>}>
       {children}
@@ -160,8 +164,19 @@ function Loaded({ state, setState, children }: { state: FoodState; setState: Dis
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }
 
+/** For components inside <Ready>: the store is guaranteed to be loaded. */
 export function useFood() {
   const ctx = useContext(Ctx);
-  if (!ctx) throw new Error("useFood must be used inside FoodProvider");
+  if (!ctx) throw new Error("useFood must be used inside <Ready>");
   return ctx;
+}
+
+/** For always-rendered chrome (nav, toasts): null until the store has loaded. */
+export function useFoodMaybe() {
+  return useContext(Ctx);
+}
+
+/** Renders children once the store is loaded, otherwise a fallback. */
+export function Ready({ children, fallback = null }: { children: ReactNode; fallback?: ReactNode }) {
+  return useContext(Ctx) ? <>{children}</> : <>{fallback}</>;
 }

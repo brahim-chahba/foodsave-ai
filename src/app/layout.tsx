@@ -16,19 +16,12 @@ export const viewport: Viewport = {
   themeColor: "#2b1838",
 };
 
-function Loading() {
-  return (
-    <div className="grid min-h-dvh place-items-center">
-      <p className="font-display text-2xl font-bold">FoodSave</p>
-    </div>
-  );
-}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${unbounded.variable} ${instrument.variable} antialiased`}>
-      <body className="font-sans">
-        <FoodProvider fallback={<Loading />}>
+    <html lang="en" className={`${unbounded.variable} ${instrument.variable} antialiased`} suppressHydrationWarning>
+      <body className="font-sans" suppressHydrationWarning>
+        <FoodProvider>
           <Shell>{children}</Shell>
         </FoodProvider>
       </body>

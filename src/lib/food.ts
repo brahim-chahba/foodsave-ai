@@ -65,7 +65,9 @@ export interface Risk {
 
 /**
  * Explainable waste-risk score (v1, rule-based).
- * score = 100 × (1 − days_left / typical_life)
+ * relative = 100 × (1 − days_left / typical_life)   how far through its life it is
+ * absolute = 100 × (1 − days_left / 7)              how soon, on a one-week horizon
+ * score = (relative + absolute) / 2
  *   × 0.3 if frozen, + 15 if opened, + 10 if fast-spoiling,
  *   floor 80 when ≤ 1 day left (not frozen), 100 when expired.
  */
@@ -79,7 +81,9 @@ export function risk(item: Item, now: number): Risk {
   const reasons = [
     `${d === 0 ? "Expires today" : `${d} day${d === 1 ? "" : "s"} left`} of about ${life} for ${label.toLowerCase()}`,
   ];
-  let score = Math.max(0, 100 * (1 - d / life));
+  const relative = Math.max(0, 100 * (1 - d / life));
+  const absolute = Math.max(0, 100 * (1 - d / 7));
+  let score = (relative + absolute) / 2;
   if (frozen) {
     score *= 0.3;
     reasons.push("frozen, so it keeps longer");
@@ -193,6 +197,8 @@ export function seedState(now = Date.now()) {
     donations: [
       { id: uid(), name: "Oranges", kg: 1.5, mad: 9, status: "listed", by: "Neighbour, building B", mine: false, listedAt: now - 3 * 3_600_000 },
       { id: uid(), name: "Couscous (sealed)", kg: 1, mad: 16, status: "listed", by: "Student residence, room 12", mine: false, listedAt: now - 20 * 3_600_000 },
+      { id: uid(), name: "Msemen, 6 pieces", kg: 0.5, mad: 12, status: "listed", by: "Bakery corner, Rue Tarik", mine: false, listedAt: now - 1 * 3_600_000 },
+      { id: uid(), name: "Peppers and courgettes", kg: 2, mad: 14, status: "listed", by: "Family, building D", mine: false, listedAt: now - 6 * 3_600_000 },
     ] as Donation[],
     weeks: [
       { label: "3 weeks ago", savedKg: 1.8, wastedKg: 2.1 },

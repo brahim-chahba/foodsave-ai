@@ -1,14 +1,23 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useFood } from "@/lib/store";
+import { Ready, useFood } from "@/lib/store";
+import { PageSkeleton } from "@/components/PageSkeleton";
 
 const ago = (now: number, t: number) => {
   const h = Math.max(0, Math.round((now - t) / 3_600_000));
   return h < 1 ? "just now" : h < 24 ? `${h} h ago` : `${Math.round(h / 24)} d ago`;
 };
 
-export default function Share() {
+export default function Page() {
+  return (
+    <Ready fallback={<PageSkeleton />}>
+      <Share />
+    </Ready>
+  );
+}
+
+function Share() {
   const { state, scored, now, donate, collect } = useFood();
   const listed = state.donations.filter((d) => d.status === "listed");
   const done = state.donations.filter((d) => d.status === "collected");
@@ -21,7 +30,7 @@ export default function Share() {
         Food you won&apos;t finish goes on the neighbourhood board, where a neighbour or association can collect it. Only share sealed or safe food.
       </p>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <section className="rounded-[28px] bg-glass p-6">
           <h2 className="font-display text-xl font-bold">On the board now</h2>
           {listed.length === 0 && <p className="mt-4 text-mute">Nothing listed. Share something from your kitchen.</p>}

@@ -3,12 +3,21 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CO2_PER_KG, rankRecipes } from "@/lib/food";
-import { useFood } from "@/lib/store";
+import { Ready, useFood } from "@/lib/store";
+import { PageSkeleton } from "@/components/PageSkeleton";
 import { AddFood } from "@/components/AddFood";
 import { Fridge } from "@/components/Fridge";
 import { LEVEL_COLOR } from "@/components/Jar";
 
-export default function Today() {
+export default function Page() {
+  return (
+    <Ready fallback={<PageSkeleton />}>
+      <Today />
+    </Ready>
+  );
+}
+
+function Today() {
   const { scored, now, state, nextDay, reset } = useFood();
   const [adding, setAdding] = useState(false);
   const urgent = scored.filter((i) => i.risk.level === "today" || i.risk.level === "expired");
@@ -30,15 +39,15 @@ export default function Today() {
           </h1>
           {urgent.length > 0 && <p className="mt-2 max-w-[60ch] text-lg text-mute">{urgent.map((i) => i.name).join(", ")}</p>}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
+          <button onClick={() => setAdding(true)} className="col-span-2 rounded-2xl bg-saffron px-5 py-3 font-display font-bold text-fridge hover:brightness-105 sm:order-last">
+            Add food
+          </button>
           <button onClick={nextDay} className="rounded-2xl border border-line bg-glass px-4 py-3 font-medium hover:border-fridge">
             Simulate +1 day
           </button>
           <button onClick={reset} className="rounded-2xl border border-line bg-glass px-4 py-3 font-medium hover:border-fridge">
             Reset demo
-          </button>
-          <button onClick={() => setAdding(true)} className="rounded-2xl bg-saffron px-5 py-3 font-display font-bold text-fridge hover:brightness-105">
-            Add food
           </button>
         </div>
       </header>
