@@ -55,14 +55,48 @@ await page.getByRole("button", { name: "We cooked it" }).first().click();
 await page.waitForTimeout(600);
 check(/cooked: \d+ item/.test(await page.getByRole("status").innerText()), "Cooking a recipe rescues items");
 
-// share an item, then mark collected
-await page.getByRole("link", { name: "Share" }).first().click();
-await page.getByRole("heading", { name: "Share before it spoils" }).waitFor();
-await page.getByRole("button", { name: "Share", exact: true }).first().click();
+// market: post from this browser, two neighbours race to claim, poster confirms pickup
+await page.getByRole("link", { name: "Market" }).first().click();
+await page.getByRole("heading", { name: "Neighbourhood market" }).waitFor();
+await page.getByRole("button", { name: "Reset the market" }).click();
 await page.waitForTimeout(500);
-await page.getByRole("button", { name: "Mark as collected" }).first().click();
-await page.waitForTimeout(500);
-check((await page.getByRole("status").innerText()).includes("collected"), "Own donation marked collected");
+await page.getByRole("button", { name: "Post", exact: true }).first().click();
+const form = page.getByRole("dialog");
+await form.getByLabel("Your name").fill("Salma");
+await form.getByLabel("Neighbourhood (public)").fill("Résidence Al Amal");
+await form.getByLabel(/Pickup address/).fill("Building B, apt 4, 2nd floor");
+await form.getByRole("checkbox").check();
+const posted = (await form.getByLabel("Item from your fridge").locator("option:checked").innerText()).replace(/ \(.*\)$/, "");
+await form.getByRole("button", { name: "Post for free" }).click();
+await page.getByText("Waiting for a neighbour").first().waitFor();
+check(true, `Posted "${posted}" on the market`);
+
+const buyer = await (await browser.newContext()).newPage();
+const rival = await (await browser.newContext()).newPage();
+for (const p of [buyer, rival]) {
+  await p.goto(`${base}/share`);
+  await p.getByText(posted, { exact: false }).first().waitFor();
+}
+const row = (p) => p.getByRole("listitem").filter({ hasText: posted }).first();
+check(!(await rival.content()).includes("apt 4"), "Exact address hidden before claiming");
+await row(buyer).getByRole("button", { name: "Claim" }).click();
+await buyer.getByPlaceholder("Your first name").fill("Youssef");
+await buyer.getByRole("button", { name: "Claim it" }).click();
+await buyer.getByRole("heading", { name: "Your pickups" }).waitFor();
+check((await buyer.content()).includes("apt 4"), "Claimer sees the pickup address");
+
+await row(rival).getByRole("button", { name: "Claim" }).click();
+await rival.getByPlaceholder("Your first name").fill("Nadia");
+await rival.getByRole("button", { name: "Claim it" }).click();
+await rival.waitForTimeout(800);
+check((await rival.getByRole("status").last().innerText()).includes("Too late"), "Second claimer loses the race");
+await rival.screenshot({ path: `${dir}/e2e-market-rival.png` });
+
+await page.getByText(/Youssef claimed it/).waitFor({ timeout: 8000 });
+await page.screenshot({ path: `${dir}/e2e-market-poster.png` });
+await page.getByRole("button", { name: "Picked up" }).click();
+await page.waitForTimeout(600);
+check((await page.getByRole("status").innerText()).includes("picked up"), "Poster confirms the pickup");
 
 // impact reflects the actions
 await page.getByRole("link", { name: "Impact" }).first().click();

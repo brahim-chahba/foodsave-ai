@@ -21,8 +21,14 @@ interface Store {
   eat: (id: string) => void;
   cook: (ids: string[], recipe: string) => void;
   waste: (id: string) => void;
-  donate: (id: string) => void;
-  collect: (id: string) => void;
+  /** Item chosen in the fridge to post on the market; the Share page opens its form. */
+  shareId: string | null;
+  setShareId: (id: string | null) => void;
+  /** Removes an item that was just posted on the market. */
+  takeOut: (id: string) => void;
+  /** Counts food a neighbour picked up as saved. */
+  creditShared: (kg: number, mad: number) => void;
+  notify: (text: string) => void;
   nextDay: () => void;
   reset: () => void;
 }
@@ -66,6 +72,7 @@ export function FoodProvider({ children }: { children: ReactNode }) {
 
 function Loaded({ state, setState, children }: { state: FoodState; setState: Dispatch<SetStateAction<FoodState>>; children: ReactNode }) {
   const [toast, setToast] = useState<Toast | null>(null);
+  const [shareId, setShareId] = useState<string | null>(null);
 
   const say = useCallback((text: string) => {
     const t = { id: Date.now(), text };
@@ -124,33 +131,15 @@ function Loaded({ state, setState, children }: { state: FoodState; setState: Dis
       }));
       say(`${it.name} logged as wasted. We'll warn you earlier next time.`);
     },
-    donate: (id) => {
-      const it = take(id);
-      if (!it) return;
-      setState((s) => ({
-        ...s,
-        items: s.items.filter((i) => i.id !== id),
-        donations: [
-          { id: uid(), name: it.name, kg: it.kg, mad: it.mad, status: "listed", by: "You", mine: true, listedAt: now },
-          ...s.donations,
-        ],
-      }));
-      say(`${it.name} listed on the neighbourhood board`);
+    shareId,
+    setShareId,
+    takeOut: (id) => {
+      setState((s) => ({ ...s, items: s.items.filter((i) => i.id !== id) }));
     },
-    collect: (id) => {
-      const d = state.donations.find((x) => x.id === id);
-      if (!d) return;
-      setState((s) => ({
-        ...s,
-        donations: s.donations.map((x) =>
-          x.id === id ? { ...x, status: "collected", by: x.mine ? "Neighbourhood association" : "You" } : x,
-        ),
-        current: d.mine
-          ? { ...s.current, savedKg: s.current.savedKg + d.kg, savedMad: s.current.savedMad + d.mad }
-          : s.current,
-      }));
-      say(d.mine ? `${d.name} collected. Thank you for sharing.` : `You reserved ${d.name}`);
+    creditShared: (kg, mad) => {
+      setState((s) => ({ ...s, current: { ...s.current, savedKg: s.current.savedKg + kg, savedMad: s.current.savedMad + mad } }));
     },
+    notify: say,
     nextDay: () => {
       setState((s) => ({ ...s, offsetDays: s.offsetDays + 1 }));
       say("One day later: risk scores updated");

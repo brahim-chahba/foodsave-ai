@@ -15,17 +15,6 @@ export interface Item {
   addedAt: number;
 }
 
-export interface Donation {
-  id: string;
-  name: string;
-  kg: number;
-  mad: number;
-  status: "listed" | "collected";
-  by: string;
-  mine: boolean;
-  listedAt: number;
-}
-
 export interface WeekLog {
   label: string;
   savedKg: number;
@@ -194,12 +183,6 @@ export function seedState(now = Date.now()) {
       mk("Lentils", "lentils", "pantry", "pantry", 1, 18, 150),
       mk("Frozen chicken", "chicken", "meat", "freezer", 1, 65, 60),
     ] as Item[],
-    donations: [
-      { id: uid(), name: "Oranges", kg: 1.5, mad: 9, status: "listed", by: "Neighbour, building B", mine: false, listedAt: now - 3 * 3_600_000 },
-      { id: uid(), name: "Couscous (sealed)", kg: 1, mad: 16, status: "listed", by: "Student residence, room 12", mine: false, listedAt: now - 20 * 3_600_000 },
-      { id: uid(), name: "Msemen, 6 pieces", kg: 0.5, mad: 12, status: "listed", by: "Bakery corner, Rue Tarik", mine: false, listedAt: now - 1 * 3_600_000 },
-      { id: uid(), name: "Peppers and courgettes", kg: 2, mad: 14, status: "listed", by: "Family, building D", mine: false, listedAt: now - 6 * 3_600_000 },
-    ] as Donation[],
     weeks: [
       { label: "3 weeks ago", savedKg: 1.8, wastedKg: 2.1 },
       { label: "2 weeks ago", savedKg: 3.1, wastedKg: 1.4 },

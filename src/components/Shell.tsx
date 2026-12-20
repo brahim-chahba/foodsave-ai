@@ -9,7 +9,7 @@ import { useFoodMaybe } from "@/lib/store";
 const NAV = [
   { href: "/", label: "Today", icon: "M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z" },
   { href: "/recipes", label: "Recipes", icon: "M5 11h14a7 7 0 0 1-14 0Zm3-3c0-2 2-2 2-4m3 4c0-2 2-2 2-4" },
-  { href: "/share", label: "Share", icon: "M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" },
+  { href: "/share", label: "Market", icon: "M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" },
   { href: "/impact", label: "Impact", icon: "M5 20V11m7 9V5m7 15v-6" },
 ];
 
@@ -43,7 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </Link>
           );
         })}
-        <p className="mt-auto px-3 text-sm text-mute">Prototype with sample data. Everything stays in this browser.</p>
+        <p className="mt-auto px-3 text-sm text-mute">Prototype with sample data. Your fridge stays in this browser; the market is shared.</p>
       </aside>
 
       <main className="min-w-0 px-4 pb-28 pt-6 sm:px-8 md:pb-12 md:pt-10">{children}</main>

@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CATEGORIES, LEVEL_LABEL, daysLeft, type Storage } from "@/lib/food";
 import { useFood, type ScoredItem } from "@/lib/store";
@@ -91,7 +92,8 @@ function JarButton({ item, onOpen }: { item: ScoredItem; onOpen: () => void }) {
 }
 
 function ItemPanel({ item, onClose }: { item: ScoredItem | null; onClose: () => void }) {
-  const { eat, donate, waste, now } = useFood();
+  const { eat, waste, setShareId, now } = useFood();
+  const router = useRouter();
   if (!item) return <Sheet open={false} onClose={onClose} title="">{null}</Sheet>;
   const color = LEVEL_COLOR[item.risk.level];
   const d = daysLeft(item, now);
@@ -146,8 +148,13 @@ function ItemPanel({ item, onClose }: { item: ScoredItem | null; onClose: () => 
         <button onClick={act(eat)} className="rounded-2xl bg-herb py-3.5 font-display font-bold text-white hover:brightness-110">
           We ate it
         </button>
-        <button onClick={act(donate)} className="rounded-2xl bg-saffron py-3.5 font-display font-bold text-fridge hover:brightness-105">
-          Share with neighbours
+        <button
+          onClick={act((id) => {
+            setShareId(id);
+            router.push("/share");
+          })}
+          className="rounded-2xl bg-saffron py-3.5 font-display font-bold text-fridge hover:brightness-105">
+          Post on the neighbourhood market
         </button>
         <button onClick={act(waste)} className="rounded-2xl border border-line py-3 font-medium text-mute hover:border-harissa hover:text-harissa">
           It went in the bin
