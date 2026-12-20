@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CATEGORIES, DAY, PRESETS, type Category, type Storage } from "@/lib/food";
 import { useFood } from "@/lib/store";
 import { Sheet } from "./Sheet";
@@ -10,6 +10,7 @@ const toDateInput = (t: number) => new Date(t).toISOString().slice(0, 10);
 
 export function AddFood({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { addItem, now } = useFood();
+  const formRef = useRef<HTMLFormElement>(null);
   const blank = { name: "", tag: "", cat: "dairy" as Category, storage: "fridge" as Storage, kg: 0.5, mad: 10, date: toDateInput(now + 7 * DAY), opened: false };
   const [f, setF] = useState(blank);
   const [error, setError] = useState("");
@@ -37,6 +38,11 @@ export function AddFood({ open, onClose }: { open: boolean; onClose: () => void 
     );
     setModelSelection(food.source === "model");
     setError("");
+    if (food.source === "model") {
+      window.requestAnimationFrame(() => {
+        formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   };
 
   const submit = (e: React.FormEvent) => {
@@ -95,7 +101,7 @@ export function AddFood({ open, onClose }: { open: boolean; onClose: () => void 
           </button>
         ))}
       </div>
-      <form onSubmit={submit} className="grid grid-cols-2 gap-4">
+      <form ref={formRef} onSubmit={submit} className="grid grid-cols-2 gap-4">
         <label className="col-span-2 grid gap-1 text-sm text-mute">
           Name
           <input
@@ -112,7 +118,7 @@ export function AddFood({ open, onClose }: { open: boolean; onClose: () => void 
         </label>
         {detectedName && (
           <p className="col-span-2 -mt-2 text-sm text-mute">
-            {modelSelection ? "Top catalog match:" : "Detected:"} {detectedName}. Scores are not probabilities; check the details before saving.
+            {modelSelection ? "Top model suggestion:" : "Detected:"} {detectedName}. Scores are not probabilities; check the details before saving.
           </p>
         )}
         {modelSelection && (

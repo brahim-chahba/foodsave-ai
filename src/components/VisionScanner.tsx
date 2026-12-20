@@ -184,6 +184,7 @@ export function VisionScanner({ onSelect }: { onSelect: (food: DetectedFood) => 
   const [results, setResults] = useState<DetectedFood[]>([]);
   const [productMatches, setProductMatches] = useState<ProductMatch[]>([]);
   const [selectedProductId, setSelectedProductId] = useState("");
+  const [showOtherMatches, setShowOtherMatches] = useState(false);
 
   useEffect(() => {
     const video = cameraVideo.current;
@@ -219,6 +220,9 @@ export function VisionScanner({ onSelect }: { onSelect: (food: DetectedFood) => 
   const openCamera = async (mode: "photo" | "video") => {
     setError("");
     setResults([]);
+    setProductMatches([]);
+    setSelectedProductId("");
+    setShowOtherMatches(false);
     if (!navigator.mediaDevices?.getUserMedia) {
       setError("Camera access requires a secure connection (HTTPS or localhost) and a supported browser.");
       return;
@@ -248,6 +252,7 @@ export function VisionScanner({ onSelect }: { onSelect: (food: DetectedFood) => 
     setResults([]);
     setProductMatches([]);
     setSelectedProductId("");
+    setShowOtherMatches(false);
     if (file.size > MAX_FILE_SIZE) {
       setError("Choose a file smaller than 60 MB.");
       return;
@@ -391,7 +396,7 @@ export function VisionScanner({ onSelect }: { onSelect: (food: DetectedFood) => 
               imageSimilarity: topMatch.imageSimilarity,
               captionSimilarity: topMatch.captionSimilarity,
             });
-            setStatus("SigLIP 2 prefilled the top-ranked catalog match. Scores are not probabilities; verify the product and date before saving.");
+            setStatus("SigLIP 2 prefilled its top product suggestion. Scores are not probabilities; verify the package before saving.");
           } else if (foods.length) {
             setStatus("No packaged-product match was returned. Generic food detection is available below.");
           } else {
@@ -582,7 +587,7 @@ export function VisionScanner({ onSelect }: { onSelect: (food: DetectedFood) => 
             Ranked using product-caption and catalog-image retrieval. Scores are not probabilities; confirm the label, variant and size.
           </p>
           <ul className="grid gap-3 sm:grid-cols-2">
-            {productMatches.map((match, index) => (
+            {(showOtherMatches ? productMatches : productMatches.slice(0, 1)).map((match, index) => (
               <li key={match.product.id} className="rounded-xl border border-line bg-white/70 p-2">
                 <div className="flex items-center gap-3">
                   <NextImage
@@ -597,7 +602,7 @@ export function VisionScanner({ onSelect }: { onSelect: (food: DetectedFood) => 
                     <span className="mt-1 block font-medium">{getCatalogDisplayName(match.product)}</span>
                     <span className="mt-1 block text-sm text-mute">{match.product.variant} · {match.product.packageSize}</span>
                     <span className="mt-1 block text-xs text-mute">
-                      {index === 0 ? "Top match · " : ""}image {match.imageSimilarity.toFixed(3)} · caption {match.captionSimilarity.toFixed(3)}
+                      {index === 0 ? "Top model suggestion · " : ""}image {match.imageSimilarity.toFixed(3)} · caption {match.captionSimilarity.toFixed(3)}
                     </span>
                   </div>
                 </div>
@@ -606,7 +611,7 @@ export function VisionScanner({ onSelect }: { onSelect: (food: DetectedFood) => 
                   className="mt-2 w-full rounded-lg bg-fridge px-3 py-2 text-sm font-semibold text-white"
                   onClick={() => chooseProductMatch(match)}
                 >
-                  {selectedProductId === match.product.id ? "Selected match" : "Use this match"}
+                  {selectedProductId === match.product.id ? "Review filled form" : "Use this suggestion"}
                 </button>
                 <p className="mt-2 text-[11px] text-mute">
                   Image: Open Food Facts contributors ·{" "}
@@ -617,6 +622,16 @@ export function VisionScanner({ onSelect }: { onSelect: (food: DetectedFood) => 
               </li>
             ))}
           </ul>
+          {productMatches.length > 1 && (
+            <button
+              type="button"
+              className="mt-3 text-sm font-semibold text-fridge underline"
+              aria-expanded={showOtherMatches}
+              onClick={() => setShowOtherMatches((shown) => !shown)}
+            >
+              {showOtherMatches ? "Hide other suggestions" : `Show ${productMatches.length - 1} other suggestions`}
+            </button>
+          )}
         </div>
       )}
     </section>
