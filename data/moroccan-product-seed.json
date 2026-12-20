@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "datasetStatus": "partial_image_seed",
+  "description": "User-provided provisional retail product records with a partial set of source-attributed front photos. Not yet ready for visual recognition.",
+  "imageSourcePolicy": {
+    "candidateSource": "Open Food Facts",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "status": "partial",
+    "note": "Nine of 22 products have a source-attributed front photo. Source URLs and attribution are recorded per image. Open Food Facts cautions that package artwork may have separate rights; this is not legal clearance for commercial training or redistribution."
+  },
+  "products": [
+    {
+      "id": "JAU-001",
+      "brand": "Jaouda",
+      "name": "Lait UHT entier",
+      "variant": "Entier",
+      "packageSize": "1 L",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-002",
+      "brand": "Jaouda",
+      "name": "Lait UHT demi-écrémé",
+      "variant": "Demi-écrémé",
+      "packageSize": "1 L",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/JAU-002/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/611/124/210/1197/front_en.43.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/6111242101197/lait-demi-ecreme-uht-jaouda",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["France", "Morocco"],
+          "notes": "Front shows Jaouda natural semi-skimmed UHT milk in a 1 L carton; the Open Food Facts quantity field says 1000 g."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-003",
+      "brand": "Jaouda",
+      "name": "Lait UHT écrémé Linéa",
+      "variant": "0 % matières grasses",
+      "packageSize": "1 L",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/JAU-003/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/611/124/210/1203/front_fr.74.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/6111242101203/linea-jaouda",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["Morocco"],
+          "sourceLanguages": ["French", "Arabic"],
+          "notes": "Front shows Jaouda Linea 0% UHT skimmed milk, 1 L."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-004",
+      "brand": "Jaouda",
+      "name": "Lait UHT sans lactose",
+      "variant": "Sans lactose",
+      "packageSize": "500 ml",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/JAU-004/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/611/124/210/7441/front_en.35.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/6111242107441/lait-sans-lactose-jaouda",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["Morocco"],
+          "sourceLanguages": ["French"],
+          "notes": "Front photo matches Jaouda lactose-free UHT milk, 500 ml."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-005",
+      "brand": "Jaouda",
+      "name": "Lait chocolaté UHT Ghani",
+      "variant": "Chocolat",
+      "packageSize": "200 ml",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-006",
+      "brand": "Jaouda",
+      "name": "Flan au coulis de caramel",
+      "variant": "Caramel",
+      "packageSize": "85 g",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-007",
+      "brand": "Jaouda",
+      "name": "Dessert Gourmand",
+      "variant": "Caramel",
+      "packageSize": "90 g",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-008",
+      "brand": "Jaouda",
+      "name": "Dessert Gourmand",
+      "variant": "Chocolat",
+      "packageSize": "80 g",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-009",
+      "brand": "Jaouda",
+      "name": "Yaourt Tendre",
+      "variant": "Nature sucré",
+      "packageSize": "110 g",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-010",
+      "brand": "Jaouda",
+      "name": "Yaourt Tendre",
+      "variant": "Vanille",
+      "packageSize": "110 g",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-011",
+      "brand": "Jaouda",
+      "name": "Lait UHT entier Oméga 3",
+      "variant": "Enrichi en oméga 3",
+      "packageSize": "1 L",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "JAU-012",
+      "brand": "Jaouda",
+      "name": "Lait UHT entier sans lactose",
+      "variant": "Sans lactose",
+      "packageSize": "1 L",
+      "category": "dairy",
+      "packagingType": null,
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/JAU-012/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/611/124/210/5638/front_fr.33.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/6111242105638/lait-sans-lactose-jaouda",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["Morocco"],
+          "sourceLanguages": ["French"],
+          "notes": "Front shows 1 L Jaouda lactose-free UHT milk; Open Food Facts lists 3 g fat per 100 ml."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-001",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Goût Original",
+      "variant": "Original",
+      "packageSize": "25 cl",
+      "category": "beverage",
+      "packagingType": "canette",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-002",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Goût Original",
+      "variant": "Original",
+      "packageSize": "33 cl",
+      "category": "beverage",
+      "packagingType": "canette",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/COC-002/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/544/900/000/0996/front_en.1129.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/5449000000996/coca-cola-2",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["Multiple, including Morocco"],
+          "sourceLanguages": ["English"],
+          "notes": "Front shows a Coca-Cola Original 330 ml can; the Open Food Facts packaging field is unknown."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-003",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Goût Original",
+      "variant": "Original",
+      "packageSize": "45 cl",
+      "category": "beverage",
+      "packagingType": "bouteille PET",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-004",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Goût Original",
+      "variant": "Original",
+      "packageSize": "1 L",
+      "category": "beverage",
+      "packagingType": "bouteille PET",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/COC-004/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/544/900/005/4227/front_en.563.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/5449000054227/coca-cola-original-taste",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["Multiple, including Morocco"],
+          "notes": "Front shows a 1 L Coca-Cola Original PET bottle; this is not a Morocco-specific package photo."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-005",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Goût Original",
+      "variant": "Original",
+      "packageSize": "1,5 L",
+      "category": "beverage",
+      "packagingType": "bouteille PET",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/COC-005/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/500/011/256/5348/front_it.56.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/5000112565348/coca-cola-original-taste",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["France", "Italy"],
+          "sourceLanguages": ["Italian"],
+          "notes": "Front shows Coca-Cola Original Taste, 1.5 L PET bottle; image is from a non-Moroccan market."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-006",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Goût Original",
+      "variant": "Original",
+      "packageSize": "2 L",
+      "category": "beverage",
+      "packagingType": "bouteille PET",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/COC-006/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/000/000/674/2708/front_en.31.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/06742708/coca-cola",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["Canada"],
+          "sourceLanguages": ["English"],
+          "notes": "Front shows Coca-Cola Original, 2 L PET bottle; image is from a non-Moroccan market."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-007",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Zero",
+      "variant": "Sans sucre",
+      "packageSize": "25 cl",
+      "category": "beverage",
+      "packagingType": "canette",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-008",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Zero",
+      "variant": "Sans sucre",
+      "packageSize": "33 cl",
+      "category": "beverage",
+      "packagingType": "canette",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [
+        {
+          "path": "data/product-images/COC-008/front.jpg",
+          "role": "front",
+          "source": "Open Food Facts",
+          "sourceImageUrl": "https://images.openfoodfacts.org/images/products/500/011/255/2157/front_de.30.400.jpg",
+          "sourceProductUrl": "https://world.openfoodfacts.org/product/5000112552157/coca-cola-zero-coca-cola-company",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "attribution": "Open Food Facts contributors",
+          "sourceMarkets": ["Bulgaria", "France", "Germany"],
+          "sourceLanguages": ["German"],
+          "notes": "Front shows a 330 ml Coca-Cola Zero can; image is from a non-Moroccan market."
+        }
+      ],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-009",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Zero",
+      "variant": "Sans sucre",
+      "packageSize": "45 cl",
+      "category": "beverage",
+      "packagingType": "bouteille PET",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    },
+    {
+      "id": "COC-010",
+      "brand": "Coca-Cola",
+      "name": "Coca-Cola Zero",
+      "variant": "Sans sucre",
+      "packageSize": "1 L",
+      "category": "beverage",
+      "packagingType": "bouteille PET",
+      "source": "user-provided",
+      "verificationStatus": "provisional",
+      "images": [],
+      "embeddingStatus": "not_generated"
+    }
+  ]
+}

@@ -10,6 +10,8 @@
     "e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
+    "@tensorflow-models/coco-ssd": "^2.2.3",
+    "@tensorflow/tfjs": "^4.22.0",
     "motion": "^15.0.1",
     "next": "16.5.1",
     "react": "19.3.1",
